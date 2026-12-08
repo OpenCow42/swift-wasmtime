@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-version="${1:-v51.0.0}"
+version="${1:-v51.0.1}"
 repo="bytecodealliance/wasmtime"
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 work="${TMPDIR:-/tmp}/swift-wasmtime-vendor-${version}"
@@ -170,7 +170,7 @@ replacements = {
     ],
 }
 
-if sys.argv[2] == "v51.0.0":
+if sys.argv[2] == "v51.0.1":
     # tvOS forbids sigaltstack. Use Wasmtime's non-signal trap path on tvOS;
     # the Swift wrapper already forces Pulley on this platform.
     replacements["crates/wasmtime/build.rs"] = [
